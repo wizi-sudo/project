@@ -1,0 +1,654 @@
+/* =========================================================
+   Подорож Саксонією — спільні стилі для всіх сторінок сайту
+   Автор: семестровий проєкт із вебдизайну
+   ========================================================= */
+
+/* ---------- 1. Змінні та базові налаштування ---------- */
+:root {
+    --ink: #0e151d;
+    --panel: rgba(18, 27, 37, 0.82);
+    --panel-solid: #141d27;
+    --line: rgba(236, 228, 215, 0.14);
+    --text: #ece4d7;
+    --muted: #a7b3c0;
+    --accent: #e9a84a;
+    --accent-soft: rgba(233, 168, 74, 0.16);
+    --green: #9fb9a6;
+
+    --radius: 14px;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    --speed: 0.3s;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--ink);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- 2. Розмите фонове зображення ---------- */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -4%;
+    z-index: -2;
+    background: url("../images/background.jpg") center / cover no-repeat;
+    filter: blur(9px) saturate(0.85);
+    transform: scale(1.08);
+}
+
+/* Затемнення поверх фону — щоб текст завжди лишався читабельним */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg,
+            rgba(14, 21, 29, 0.55) 0%,
+            rgba(14, 21, 29, 0.74) 45%,
+            rgba(14, 21, 29, 0.88) 100%);
+}
+
+/* ---------- 3. Контейнер: не ширше 900 px, по центру ---------- */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* ---------- 4. Типографіка ---------- */
+h1,
+h2,
+h3 {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+}
+
+h1 {
+    font-size: 42px;
+}
+
+h2 {
+    font-size: 30px;
+    margin-top: 6px;
+}
+
+h3 {
+    font-size: 21px;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color var(--speed) var(--ease);
+}
+
+a:hover {
+    color: #ffd08a;
+}
+
+.lead {
+    font-size: 19px;
+    color: #dcd3c5;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+/* ---------- 5. Шапка і навігація ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(12, 18, 25, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    transition: opacity var(--speed) var(--ease);
+}
+
+.logo img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+.logo:hover {
+    opacity: 0.8;
+    color: var(--text);
+}
+
+.nav {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav a {
+    position: relative;
+    display: inline-block;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 4px 0;
+    transition: color var(--speed) var(--ease), transform var(--speed) var(--ease);
+}
+
+/* Підкреслення, що «виростає» при наведенні */
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width var(--speed) var(--ease);
+}
+
+.nav a:hover {
+    color: var(--text);
+    transform: translateY(-2px);
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+.nav a.active {
+    color: var(--text);
+}
+
+.nav a.active::after {
+    width: 100%;
+    background: var(--green);
+}
+
+/* ---------- 6. Кнопки ---------- */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background-color var(--speed) var(--ease),
+        color var(--speed) var(--ease),
+        transform var(--speed) var(--ease),
+        box-shadow var(--speed) var(--ease),
+        border-color var(--speed) var(--ease);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #1b1206;
+}
+
+.btn-primary:hover {
+    background: #ffc273;
+    color: #1b1206;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(233, 168, 74, 0.28);
+}
+
+.btn-ghost {
+    border-color: var(--line);
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+    background: var(--accent-soft);
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+/* ---------- 7. Головний блок (hero) ---------- */
+main {
+    flex: 1 0 auto;
+    padding-bottom: 60px;
+}
+
+.hero {
+    position: relative;
+    margin-top: 34px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+}
+
+.hero:hover img {
+    transform: scale(1.04);
+}
+
+.hero-text {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 28px;
+    background: linear-gradient(180deg, rgba(10, 16, 22, 0) 0%, rgba(10, 16, 22, 0.88) 62%);
+}
+
+.hero-text h1 {
+    margin-bottom: 8px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+
+.hero-text p {
+    margin: 0;
+    color: #e3dacd;
+    max-width: 640px;
+}
+
+/* ---------- 8. Секції та картки ---------- */
+section {
+    margin-top: 48px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+}
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform var(--speed) var(--ease),
+        border-color var(--speed) var(--ease),
+        box-shadow var(--speed) var(--ease),
+        background-color var(--speed) var(--ease);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(233, 168, 74, 0.45);
+    box-shadow: var(--shadow);
+    background: rgba(24, 34, 45, 0.9);
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.card .num {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 26px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* ---------- 9. Картки місць із зображенням ---------- */
+.place {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+    transition: transform var(--speed) var(--ease),
+        border-color var(--speed) var(--ease),
+        box-shadow var(--speed) var(--ease);
+}
+
+.place:hover {
+    transform: translateY(-5px);
+    border-color: rgba(159, 185, 166, 0.45);
+    box-shadow: var(--shadow);
+}
+
+.place img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease), filter var(--speed) var(--ease);
+}
+
+.place:hover img {
+    transform: scale(1.06);
+    filter: saturate(1.1);
+}
+
+.place-body {
+    padding: 22px 24px;
+}
+
+.place-body p:last-child {
+    margin-bottom: 0;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 13px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(233, 168, 74, 0.3);
+    margin-bottom: 10px;
+    transition: background-color var(--speed) var(--ease), color var(--speed) var(--ease);
+}
+
+.place:hover .tag {
+    background: rgba(233, 168, 74, 0.28);
+    color: #ffd08a;
+}
+
+/* ---------- 10. Галерея ---------- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.gallery figure {
+    position: relative;
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease), filter var(--speed) var(--ease);
+}
+
+.gallery figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #f2ece2;
+    background: linear-gradient(180deg, rgba(10, 16, 22, 0), rgba(10, 16, 22, 0.9));
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease);
+}
+
+.gallery figure:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.gallery figure:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.82);
+}
+
+.gallery figure:hover figcaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- 11. Таблиця та списки ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+tbody tr {
+    transition: background-color var(--speed) var(--ease);
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.045);
+}
+
+ul.check {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul.check li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 11px;
+}
+
+ul.check li::before {
+    content: "▲";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 12px;
+    color: var(--green);
+}
+
+/* ---------- 12. Контакти ---------- */
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-list li {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    transition: background-color var(--speed) var(--ease), padding-left var(--speed) var(--ease);
+}
+
+.contact-list li:hover {
+    background: rgba(255, 255, 255, 0.04);
+    padding-left: 18px;
+}
+
+.contact-list li:last-child {
+    border-bottom: none;
+}
+
+.contact-list .label {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ---------- 13. Підвал ---------- */
+.site-footer {
+    flex-shrink: 0;
+    border-top: 1px solid var(--line);
+    background: rgba(10, 16, 22, 0.88);
+    padding: 26px 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-inner a {
+    color: var(--muted);
+    transition: color var(--speed) var(--ease), transform var(--speed) var(--ease);
+    display: inline-block;
+}
+
+.footer-inner a:hover {
+    color: var(--accent);
+    transform: translateX(3px);
+}
+
+/* ---------- 14. Дрібниці ---------- */
+.home-link {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 10px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 15px;
+    transition: border-color var(--speed) var(--ease),
+        color var(--speed) var(--ease),
+        background-color var(--speed) var(--ease),
+        transform var(--speed) var(--ease);
+}
+
+.home-link:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(159, 185, 166, 0.12);
+    transform: translateX(-4px);
+}
+
+.page-head {
+    margin-top: 40px;
+}
+
+.divider {
+    height: 1px;
+    background: var(--line);
+    border: none;
+    margin: 40px 0 0;
+}
+
+/* ---------- 15. Невелике підстроювання під вужчі екрани ---------- */
+@media (max-width: 760px) {
+
+    .grid-3,
+    .grid-2,
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .place {
+        grid-template-columns: 1fr;
+    }
+
+    .place img {
+        height: 200px;
+        min-height: 0;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .nav {
+        gap: 14px;
+    }
+}
